@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoStartup - Tailwind CSS Template for Startups and SaaS</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4A6CF7',
+                        secondary: '#FF6B35',
+                        dark: {
+                            DEFAULT: '#090E1A',
+                            700: '#121723',
+                            800: '#1D2144',
+                            900: '#050811',
+                        },
+                        'body-color': '#959CB1',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fade-in 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'fade-in': {
+                            'from': { opacity: '0', transform: 'translateY(20px)' },
+                            'to': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-white">
+    <a id="top"></a>
+
+    <!-- Header Section -->
+    <header id="navbar"
+        class="fixed top-0 left-0 z-[100] w-full transition-all duration-300 bg-[#0D1117]/60 backdrop-blur-[10px] border-b border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <a href="#" class="flex items-center gap-2 group">
+                    <div
+                        class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-syne font-extrabold tracking-tighter">Go<span
+                            class="text-primary">Startup</span></span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-primary font-bold">Home</a>
+                    <a href="#features" class="font-medium hover:text-primary transition">Features</a>
+                    <div class="relative group cursor-pointer">
+                        <span class="font-medium hover:text-primary transition flex items-center gap-1">Pages <svg
+                                class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 9l-7 7-7-7"></path>
+                            </svg></span>
+                        <div
+                            class="absolute top-full left-0 mt-2 w-48 bg-dark-700 border border-white/10 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-2">
+                            <a href="#" class="block px-4 py-2 hover:bg-white/5 rounded-lg transition">Blog Grids</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-white/5 rounded-lg transition">Blog Details</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-white/5 rounded-lg transition">404 Error</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-white/5 rounded-lg transition">Sign In</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-white/5 rounded-lg transition">Sign Up</a>
+                        </div>
+                    </div>
+                    <a href="#contact" class="font-medium hover:text-primary transition">Support</a>
+                </nav>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="font-bold hover:text-primary transition">Sign In</a>
+                    <a href="#"
+                        class="bg-primary text-white py-3 px-7 rounded-[12px] font-bold inline-block hover:opacity-95">Get
+                        Started</a>
+                </div>
+
+                <!-- Mobile Menu (CSS-only using details) -->
+                <details class="md:hidden">
+                    <summary class="p-2 text-white hover:text-primary cursor-pointer">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </summary>
+                    <div
+                        class="fixed inset-0 bg-dark/95 z-[200] flex flex-col items-center justify-center space-y-8 text-2xl font-bold md:hidden">
+                        <a href="#hero" class="hover:text-primary transition">Home</a>
+                        <a href="#features" class="hover:text-primary transition">Features</a>
+                        <a href="#about" class="hover:text-primary transition">About</a>
+                        <a href="#team" class="hover:text-primary transition">Team</a>
+                        <a href="#pricing" class="hover:text-primary transition">Pricing</a>
+                        <a href="#contact" class="hover:text-primary transition">Support</a>
+                        <div class="pt-8 flex flex-col items-center gap-4 w-full px-12">
+                            <a href="#" class="w-full text-center py-4 rounded-xl border border-white/10">Sign In</a>
+                            <a href="#"
+                                class="bg-primary text-white py-3 px-7 rounded-[12px] font-bold inline-block hover:opacity-95 w-full text-center py-4">Get
+                                Started</a>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- mobile menu moved into the details element above (CSS-only) -->
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+            <!-- Background Elements -->
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(58,111,247,0.15)_0%,_transparent_70%)] -z-10">
+            </div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(rgba(58,111,247,0.08)_1px,_transparent_1px)] bg-[length:30px_30px] bg-dot-grid opacity-[0.15] -z-10">
+            </div>
+
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full mb-6 animate-fade-in">
+                            <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                            <span class="text-xs font-bold text-primary uppercase tracking-widest">Tailwind Template for
+                                Startups</span>
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-extrabold mb-8 leading-[1.1]">
+                            Digital Solutions for Your <span class="relative inline-block">Start <span
+                                    class="absolute bottom-2 left-0 w-full h-3 bg-primary/30 -z-10"></span><span
+                                    class="absolute -bottom-1 left-0 w-full h-1 bg-primary rounded-full"></span></span>
+                        </h1>
+                        <p class="text-lg text-body-color mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Handcrafted Tailwind CSS template for your next - Startup, Business, Agency or SaaS Website.
+                            Comes with refreshing design and everything you need to kickstart your next web project.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                            <a href="#features"
+                                class="bg-primary text-white py-3 px-7 rounded-[12px] font-bold inline-block hover:opacity-95 w-full sm:w-auto text-center">Get
+                                Started Now</a>
+                            <a href="#about"
+                                class="bg-white/5 text-white py-3 px-7 rounded-[12px] border border-white/10 font-bold w-full sm:w-auto text-center">Learn
+                                More</a>
+                        </div>
+                    </div>
+
+                    <!-- Floating Widget Image -->
+                    <div class="lg:w-1/2 relative">
+                        <!-- Shadow Image -->
+                        <img src="images/image-1 (3).jpg" alt="Shadow"
+                            class="absolute top-10 -right-6 w-full h-full rounded-3xl blur-2xl opacity-30 z-0 object-cover animate-float">
+
+                        <div
+                            class="relative z-10 p-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl animate-float">
+                            <img src="images/image-1 (3).jpg" alt="Developer" class="w-full rounded-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 relative overflow-hidden opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Features</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">Our Unique & Awesome <br class="hidden md:block"> Core
+                        Features</h2>
+                    <p class="text-body-color max-w-xl mx-auto">
+                        Everything you need to build a high-converting landing page. Crafted with precision and modern
+                        design principles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Item 1 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">Crafted for Startups</h3>
+                        <p class="text-body-color leading-relaxed">Modern design that resonates with your audience and
+                            builds trust instantly.</p>
+                    </div>
+                    <!-- Feature Item 2 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">High-quality Design</h3>
+                        <p class="text-body-color leading-relaxed">Meticulously crafted components that follow the
+                            latest design trends.</p>
+                    </div>
+                    <!-- Feature Item 3 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">All Essential Sections</h3>
+                        <p class="text-body-color leading-relaxed">Everything from Hero to Contact, all ready for your
+                            content.</p>
+                    </div>
+                    <!-- Feature Item 4 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">Speed Optimized</h3>
+                        <p class="text-body-color leading-relaxed">Lightning fast performance that your users and Google
+                            will love.</p>
+                    </div>
+                    <!-- Feature Item 5 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">Fully Customizable</h3>
+                        <p class="text-body-color leading-relaxed">Easy to edit and extend with Tailwind CSS utility
+                            classes.</p>
+                    </div>
+                    <!-- Feature Item 6 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 group">
+                        <div
+                            class="w-16 h-16 bg-primary/10 text-primary flex items-center justify-center rounded-2xl mb-8 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl mb-4 group-hover:text-primary transition-colors">Regular Updates</h3>
+                        <p class="text-body-color leading-relaxed">We consistently improve and add new features to the
+                            template.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-dark-700/50 relative overflow-hidden opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center gap-20">
+                    <!-- Left: Tabbed Content -->
+                    <div class="lg:w-1/2">
+                        <span
+                            class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">About
+                            Us</span>
+                        <h2 class="text-4xl md:text-5xl mb-8 leading-tight">We Build Premium Digital Experiences</h2>
+
+                        <!-- Tabs Navigation (CSS-only using radios) -->
+                        <input type="radio" name="about-tabs" id="tab-about" class="peer/about hidden" checked>
+                        <input type="radio" name="about-tabs" id="tab-mission" class="peer/mission hidden">
+                        <input type="radio" name="about-tabs" id="tab-vision" class="peer/vision hidden">
+
+                        <div
+                            class="flex border-b border-white/10 mb-8 items-center 
+                            peer-checked/about:[&_[for=tab-about]]:text-primary peer-checked/about:[&_[for=tab-about]]:border-primary
+                            peer-checked/mission:[&_[for=tab-mission]]:text-primary peer-checked/mission:[&_[for=tab-mission]]:border-primary
+                            peer-checked/vision:[&_[for=tab-vision]]:text-primary peer-checked/vision:[&_[for=tab-vision]]:border-primary">
+                            <label for="tab-about"
+                                class="cursor-pointer px-6 py-4 font-bold text-body-color hover:text-white border-b-2 border-transparent transition-all">About
+                                Us</label>
+                            <label for="tab-mission"
+                                class="cursor-pointer px-6 py-4 font-bold text-body-color hover:text-white border-b-2 border-transparent transition-all">Mission</label>
+                            <label for="tab-vision"
+                                class="cursor-pointer px-6 py-4 font-bold text-body-color hover:text-white border-b-2 border-transparent transition-all">Vision</label>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="min-h-[200px]">
+                            <div id="about-us" class="hidden peer-checked/about:block animate-fade-in">
+                                <p class="text-body-color text-lg leading-relaxed mb-6">
+                                    Founded with a vision to revolutionize how startups launch, GoStartup provides a
+                                    seamless blend of aesthetics and functionality. We believe every great idea deserves
+                                    a great platform.
+                                </p>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                            </path>
+                                        </svg>
+                                        <span>Expert team of designers and developers</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path
+                                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z">
+                                            </path>
+                                        </svg>
+                                        <span>Focus on user-centric conversion design</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div id="mission" class="hidden peer-checked/mission:block animate-fade-in">
+                                <p class="text-body-color text-lg leading-relaxed">
+                                    Our mission is to empower entrepreneurs by providing the most intuitive,
+                                    high-performance web templates that save time and accelerate growth.
+                                </p>
+                            </div>
+                            <div id="vision" class="hidden peer-checked/vision:block animate-fade-in">
+                                <p class="text-body-color text-lg leading-relaxed">
+                                    To be the global standard for startup web design, known for simplicity, power, and
+                                    unparalleled support.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-white/10">
+                            <div>
+                                <h4 class="text-3xl text-primary mb-2">500</h4>
+                                <p class="text-sm text-body-color uppercase tracking-widest">Happy Clients</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl text-primary mb-2">120</h4>
+                                <p class="text-sm text-body-color uppercase tracking-widest">Projects</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl text-primary mb-2">99%</h4>
+                                <p class="text-sm text-body-color uppercase tracking-widest">Satisfaction</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Overlapping Images -->
+                    <div class="lg:w-1/2 relative">
+                        <!-- Shadow Image -->
+                        <img src="images/image-1 (3).jpg" alt="Shadow"
+                            class="absolute top-10 -right-6 w-full h-full rounded-3xl blur-2xl opacity-20 z-0 object-cover">
+
+                        <div class="relative z-10 group">
+                            <img src="images/image-1 (3).jpg" alt="Team Office"
+                                class="rounded-3xl shadow-2xl transition duration-500 hover:scale-[1.02]">
+                            <div
+                                class="absolute -bottom-12 -right-12 w-2/3 p-2 bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 shadow-2xl hidden md:block">
+                                <img src="images/image-1 (3).jpg" alt="Developer Working" class="rounded-2xl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="py-24 opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Our
+                        Team</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">Meet Our Creative Team</h2>
+                    <p class="text-body-color max-w-xl mx-auto">
+                        Passionate experts dedicated to delivering exceptional results for your business.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Team Member 1 -->
+                    <div class="group">
+                        <div
+                            class="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20">
+                            <img src="images/image-1 (5).jpg" alt="Olivia"
+                                class="w-full transition duration-500 transform group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl mb-1 group-hover:text-primary transition-colors">Olivia Andrium</h3>
+                            <p class="text-body-color text-sm mb-4">Project Manager</p>
+                            <div class="flex justify-center gap-4">
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                    </svg></a>
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Team Member 2 -->
+                    <div class="group">
+                        <div
+                            class="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20">
+                            <img src="images/image-2 (1).jpg" alt="Jemse"
+                                class="w-full transition duration-500 transform group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl mb-1 group-hover:text-primary transition-colors">Jemse Kemorun</h3>
+                            <p class="text-body-color text-sm mb-4">Lead Developer</p>
+                            <div class="flex justify-center gap-4">
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                    </svg></a>
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Team Member 3 -->
+                    <div class="group">
+                        <div
+                            class="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20">
+                            <img src="images/image-3.jpg" alt="Avi"
+                                class="w-full transition duration-500 transform group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl mb-1 group-hover:text-primary transition-colors">Avi Pestarica</h3>
+                            <p class="text-body-color text-sm mb-4">UI/UX Designer</p>
+                            <div class="flex justify-center gap-4">
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                    </svg></a>
+                                <a href="#" class="text-body-color hover:text-primary transition"><svg class="w-5 h-5"
+                                        fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-24 bg-dark-700/50 opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Portfolio</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">Explore Our Latest Case Studies</h2>
+
+                    <!-- Portfolio Filters (CSS-only) -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-8">
+                        <input type="radio" name="portfolio-filter" id="filter-all" class="peer/all hidden" checked>
+                        <input type="radio" name="portfolio-filter" id="filter-branding" class="peer/branding hidden">
+                        <input type="radio" name="portfolio-filter" id="filter-digital" class="peer/digital hidden">
+                        <input type="radio" name="portfolio-filter" id="filter-ecommerce" class="peer/ecommerce hidden">
+
+                        <label for="filter-all"
+                            class="px-6 py-2 rounded-full border border-white/10 hover:border-primary hover:text-primary font-bold cursor-pointer transition-all peer-checked/all:bg-primary peer-checked/all:text-white peer-checked/all:border-primary">All</label>
+                        <label for="filter-branding"
+                            class="px-6 py-2 rounded-full border border-white/10 hover:border-primary hover:text-primary font-bold cursor-pointer transition-all peer-checked/branding:bg-primary peer-checked/branding:text-white peer-checked/branding:border-primary">Branding</label>
+                        <label for="filter-digital"
+                            class="px-6 py-2 rounded-full border border-white/10 hover:border-primary hover:text-primary font-bold cursor-pointer transition-all peer-checked/digital:bg-primary peer-checked/digital:text-white peer-checked/digital:border-primary">Digital</label>
+                        <label for="filter-ecommerce"
+                            class="px-6 py-2 rounded-full border border-white/10 hover:border-primary hover:text-primary font-bold cursor-pointer transition-all peer-checked/ecommerce:bg-primary peer-checked/ecommerce:text-white peer-checked/ecommerce:border-primary">eCommerce</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto
+                    peer-checked/branding:[&_.portfolio-item:not(.branding)]:hidden
+                    peer-checked/digital:[&_.portfolio-item:not(.digital)]:hidden
+                    peer-checked/ecommerce:[&_.portfolio-item:not(.ecommerce)]:hidden" id="portfolio-grid">
+                    <!-- Portfolio Item 1 -->
+                    <div class="portfolio-item ecommerce relative group overflow-hidden rounded-3xl aspect-[4/3]"
+                        data-category="eCommerce">
+                        <img src="images/image-1 (2).jpg" alt="Project"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col items-center justify-center p-8 text-center">
+                            <h3
+                                class="text-white text-3xl font-syne mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
+                                Photo Retouching</h3>
+                            <p
+                                class="text-white/80 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">
+                                Branded eCommerce</p>
+                            <a href="#"
+                                class="mt-6 w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition duration-500 delay-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 2 -->
+                    <div class="portfolio-item digital relative group overflow-hidden rounded-3xl aspect-[4/3]"
+                        data-category="Digital">
+                        <img src="images/image-2.jpg" alt="Project"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col items-center justify-center p-8 text-center">
+                            <h3
+                                class="text-white text-3xl font-syne mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
+                                Digital Marketing</h3>
+                            <p
+                                class="text-white/80 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">
+                                Strategy & Growth</p>
+                            <a href="#"
+                                class="mt-6 w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition duration-500 delay-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 3 -->
+                    <div class="portfolio-item branding relative group overflow-hidden rounded-3xl aspect-[4/3]"
+                        data-category="Branding">
+                        <img src="images/image-3 (1).jpg" alt="Project"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col items-center justify-center p-8 text-center">
+                            <h3
+                                class="text-white text-3xl font-syne mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
+                                Web Development</h3>
+                            <p
+                                class="text-white/80 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">
+                                Modern Architecture</p>
+                            <a href="#"
+                                class="mt-6 w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition duration-500 delay-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Portfolio Item 4 -->
+                    <div class="portfolio-item digital relative group overflow-hidden rounded-3xl aspect-[4/3]"
+                        data-category="Digital">
+                        <img src="images/image-4.jpg" alt="Project"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-primary/90 opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col items-center justify-center p-8 text-center">
+                            <h3
+                                class="text-white text-3xl font-syne mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-500">
+                                Mobile UI Design</h3>
+                            <p
+                                class="text-white/80 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">
+                                App Design</p>
+                            <a href="#"
+                                class="mt-6 w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center transform scale-0 group-hover:scale-100 transition duration-500 delay-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 relative overflow-hidden opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Testimonials</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">What Our Users Say</h2>
+                    <p class="text-body-color max-w-xl mx-auto">
+                        Trusted by thousands of developers and founders worldwide. Here's why they love GoStartup.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10">
+                        <div class="flex gap-1 text-secondary mb-6">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-body-color italic mb-8">"This template is a game-changer. The code is clean, the
+                            design is stunning, and it saved us weeks of development time."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="images/image-1 (4).jpg" alt="User"
+                                class="w-12 h-12 rounded-full border-2 border-primary/20">
+                            <div>
+                                <h4 class="text-lg font-bold">Musharof Chy</h4>
+                                <p class="text-xs text-body-color">Founder @ UIdeck</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10">
+                        <div class="flex gap-1 text-secondary mb-6">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-body-color italic mb-8">"I've tried many templates, but GoStartup stands out. The
+                            attention to detail and the responsive layout are top-notch."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="images/image-1 (5).jpg" alt="User"
+                                class="w-12 h-12 rounded-full border-2 border-primary/20">
+                            <div>
+                                <h4 class="text-lg font-bold">Devid Millot</h4>
+                                <p class="text-xs text-body-color">CTO @ StartupX</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10">
+                        <div class="flex gap-1 text-secondary mb-6">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="text-body-color italic mb-8">"Support is amazing. Whenever we had a question, the team
+                            was there to help us. Highly recommended for any SaaS startup."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="images/image-1 (3).jpg" alt="User"
+                                class="w-12 h-12 rounded-full border-2 border-primary/20">
+                            <div>
+                                <h4 class="text-lg font-bold">Lethia Boro</h4>
+                                <p class="text-xs text-body-color">Graphic Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Section -->
+        <section class="py-20 bg-dark-700/30">
+            <div class="container mx-auto px-4">
+                <div
+                    class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition duration-500">
+                    <img src="images/uideck.svg" alt="UIdeck" class="h-8">
+                    <img src="images/graygrids.svg" alt="GrayGrids" class="h-8">
+                    <img src="images/lineicons.svg" alt="LineIcons" class="h-8">
+                    <img src="images/plainadmin.svg" alt="PlainAdmin" class="h-8">
+                    <img src="images/tailadmin.svg" alt="TailAdmin" class="h-8">
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 relative opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Pricing
+                        Plans</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">Affordable Pricing</h2>
+                    <p class="text-body-color max-w-xl mx-auto">Choose the plan that best fits your business needs. No
+                        hidden fees, cancel anytime.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Pricing Card: Free -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 text-center flex flex-col group border-white/5 hover:border-primary/30">
+                        <h3 class="text-2xl font-bold mb-2">Free</h3>
+                        <p class="text-body-color mb-8 text-sm">Basic plan for beginners</p>
+                        <div class="mb-8 text-5xl font-extrabold">$0<span
+                                class="text-lg font-normal text-body-color">/mo</span></div>
+                        <ul class="space-y-4 mb-12 text-left text-body-color flex-grow text-sm">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>300 GB Storage</li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Unlimited Photos</li>
+                            <li class="flex items-center gap-3 opacity-30"><svg class="w-5 h-5" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Exclusive Support</li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border border-primary/20 text-primary font-bold hover:bg-primary hover:text-white transition-all">Get
+                            Started</button>
+                    </div>
+
+                    <!-- Pricing Card: Basic (Highlighted) -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 text-center border-primary relative transform md:scale-105 z-10 bg-primary/10 shadow-2xl shadow-primary/20">
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-6 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">
+                            Most Popular</div>
+                        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+                        <p class="text-body-color mb-8 text-sm">Standard plan for growing teams</p>
+                        <div class="mb-8 text-5xl font-extrabold">$29<span
+                                class="text-lg font-normal text-body-color">/mo</span></div>
+                        <ul class="space-y-4 mb-12 text-left text-body-color text-sm">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>1 TB Storage</li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Unlimited Photos</li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Exclusive Support</li>
+                        </ul>
+                        <button
+                            class="bg-primary text-white py-3 px-7 rounded-[12px] font-bold inline-block hover:opacity-95 w-full shadow-lg shadow-primary/30">Get
+                            Started</button>
+                    </div>
+
+                    <!-- Pricing Card: Premium -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 text-center flex flex-col border-white/5 hover:border-primary/30">
+                        <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                        <p class="text-body-color mb-8 text-sm">Elite plan for large enterprises</p>
+                        <div class="mb-8 text-5xl font-extrabold">$99<span
+                                class="text-lg font-normal text-body-color">/mo</span></div>
+                        <ul class="space-y-4 mb-12 text-left text-body-color flex-grow text-sm">
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Unlimited Storage</li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Unlimited Photos</li>
+                            <li class="flex items-center gap-3"><svg class="w-5 h-5 text-primary" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path
+                                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z">
+                                    </path>
+                                </svg>Priority Support</li>
+                        </ul>
+                        <button
+                            class="w-full py-4 rounded-xl border border-primary/20 text-primary font-bold hover:bg-primary hover:text-white transition-all">Get
+                            Started</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-24 opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-20">
+                    <span
+                        class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Latest
+                        Blog</span>
+                    <h2 class="text-4xl md:text-5xl mb-6">Latest News From Our Blog</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Blog Post 1 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 overflow-hidden group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="images/image-1 (4).jpg" alt="Blog"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <span
+                                class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase">Online
+                                Business</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 text-xs text-body-color mb-4">
+                                <span>Musharof Chy</span>
+                                <span class="w-1 h-1 bg-white/20 rounded-full"></span>
+                                <span>25 Dec, 2025</span>
+                            </div>
+                            <h3
+                                class="text-2xl mb-4 group-hover:text-primary transition-colors cursor-pointer line-clamp-2">
+                                Free advertising for your online business</h3>
+                            <p class="text-body-color text-sm leading-relaxed line-clamp-3">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque,
+                                laoreet dolor.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Blog Post 2 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 overflow-hidden group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="images/image-2 (2).jpg" alt="Blog"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <span
+                                class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase">Design</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 text-xs text-body-color mb-4">
+                                <span>Musharof Chy</span>
+                                <span class="w-1 h-1 bg-white/20 rounded-full"></span>
+                                <span>19 Mar, 2025</span>
+                            </div>
+                            <h3
+                                class="text-2xl mb-4 group-hover:text-primary transition-colors cursor-pointer line-clamp-2">
+                                99 ways to improve your design skills</h3>
+                            <p class="text-body-color text-sm leading-relaxed line-clamp-3">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque,
+                                laoreet dolor.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Blog Post 3 -->
+                    <div
+                        class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 overflow-hidden group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="images/image-3 (2).jpg" alt="Blog"
+                                class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                            <span
+                                class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase">Development</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center gap-4 text-xs text-body-color mb-4">
+                                <span>Musharof Chy</span>
+                                <span class="w-1 h-1 bg-white/20 rounded-full"></span>
+                                <span>15 Feb, 2025</span>
+                            </div>
+                            <h3
+                                class="text-2xl mb-4 group-hover:text-primary transition-colors cursor-pointer line-clamp-2">
+                                How to improve your coding speed</h3>
+                            <p class="text-body-color text-sm leading-relaxed line-clamp-3">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras sit amet dictum neque,
+                                laoreet dolor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-dark-700/50 opacity-100 transform-none">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row gap-16">
+                    <div class="lg:w-1/2">
+                        <span
+                            class="inline-block py-1.5 px-4 bg-primary/10 text-primary text-[0.75rem] font-bold rounded-full uppercase tracking-[0.12em] mb-4">Support</span>
+                        <h2 class="text-4xl md:text-5xl mb-8 leading-tight">Need Any Help? <br> Say hello</h2>
+                        <p class="text-body-color mb-12 max-w-md">Our team is available 24/7 to assist you with any
+                            questions or technical issues.</p>
+
+                        <div class="space-y-10">
+                            <div class="flex items-center gap-6 group">
+                                <div
+                                    class="w-14 h-14 bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Email Address</h4>
+                                    <p class="text-body-color">support@gostartup.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6 group">
+                                <div
+                                    class="w-14 h-14 bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Our Location</h4>
+                                    <p class="text-body-color">76/A, Green Valle, California USA.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2">
+                        <form
+                            class="bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 p-10 md:p-14 bg-white/5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Full
+                                        Name</label>
+                                    <input type="text" placeholder="John Doe"
+                                        class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Email
+                                        Address</label>
+                                    <input type="email" placeholder="john@example.com"
+                                        class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition">
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label
+                                    class="block text-xs font-bold uppercase tracking-widest text-white/50 mb-3">Message</label>
+                                <textarea rows="5" placeholder="Your message here..."
+                                    class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition"></textarea>
+                            </div>
+                            <button type="submit"
+                                class="bg-primary text-white py-3 px-7 rounded-[12px] font-bold inline-block hover:opacity-95 w-full py-5 text-lg">Send
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark-900 pt-24 pb-12 text-white overflow-hidden relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-1 lg:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-8">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-syne font-extrabold tracking-tighter">GoStartup</span>
+                    </a>
+                    <p class="text-body-color leading-relaxed mb-8">
+                        We create digital experiences for brands and companies using cutting-edge technology and modern
+                        design principles.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-xl bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 flex items-center justify-center hover:bg-primary hover:border-primary transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-xl bg-white/5 backdrop-blur-[8px] border border-white/10 rounded-[16px] transition-all duration-300 flex items-center justify-center hover:bg-primary hover:border-primary transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-8">Quick Links</h4>
+                    <ul class="space-y-4 text-body-color">
+                        <li><a href="#hero" class="hover:text-primary transition">Home</a></li>
+                        <li><a href="#features" class="hover:text-primary transition">Features</a></li>
+                        <li><a href="#about" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="#team" class="hover:text-primary transition">Our Team</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-8">Support</h4>
+                    <ul class="space-y-4 text-body-color">
+                        <li><a href="#" class="hover:text-primary transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition">Terms of Service</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition">Contact Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-8">Newsletter</h4>
+                    <p class="text-body-color mb-6">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="Your email"
+                            class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition">
+                        <button
+                            class="absolute right-2 top-2 bottom-2 px-4 bg-primary text-white rounded-lg hover:bg-primary/90 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex gap-8 text-sm text-body-color">
+                    <a href="#" class="hover:text-white transition">English</a>
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Support</a>
+                </div>
+                <p class="text-body-color text-sm text-center md:text-right">
+                    &copy; 2025 Startup. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Back to Top (anchor link, no JS) -->
+    <a href="#top" id="backToTop"
+        class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-xl shadow-2xl flex items-center justify-center z-[150] opacity-80 translate-y-0 transition-all duration-300 hover:-translate-y-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </a>
+</body>
+
+</html>
